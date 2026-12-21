@@ -1,0 +1,37 @@
+@font-face{font-family:Geist;src:url(/fonts/geist-latin.woff2) format("woff2");font-weight:100 900}
+@font-face{font-family:"Geist Mono";src:url(/fonts/geist-mono-latin.woff2) format("woff2");font-weight:100 900}
+@font-face{font-family:Doto;src:url(/fonts/doto-latin.woff2) format("woff2");font-weight:100 900}
+.brand{display:none!important}
+:root{--font:Geist,-apple-system,"Segoe UI",sans-serif;--mono:"Geist Mono",ui-monospace,monospace;--r:8px;--r-lg:10px;--float:0 1px 2px #0000000d,0 4px 12px #0000000a}
+header{border-bottom:1px solid var(--line)}
+#left{border-right:1px solid var(--line)}#right{border-left:1px solid var(--line)}
+.tabs{border-block:1px solid var(--line)}footer{border-top:1px solid var(--line)}
+nav button,.tabs button{border-bottom-width:2px;color:var(--muted)}
+nav button.active,.tabs button.active{border-color:var(--text);color:var(--text)}
+.brand,h1,h2,nav button,.tabs button,.node strong,#grid button>span:not(.pic),.libcard strong,.title strong,.tags small,#count,#verdict,.sheetCard h3{font-family:var(--font)}
+h1,h2,.title strong{font-weight:600;letter-spacing:-.02em}
+.node strong{font-weight:500;font-size:.88rem;letter-spacing:-.01em}.node.long strong{font-size:.76rem}
+#grid button>span:not(.pic){font-size:.8rem;font-weight:500}
+#count,#level,.meta,.libcard small,#grid button small,.tags small,.range,.stat input{font-family:var(--mono);font-variant-numeric:tabular-nums}
+button,a{border-radius:var(--r)}
+button.primary{border:1px solid var(--accent);box-shadow:none;border-radius:var(--r);font-weight:600;color:var(--accent-ink)}
+.primary:active,.outline:active{transform:none}
+.outline{border-width:1px;box-shadow:none}
+.dashed{border:1px dashed var(--border);color:var(--text)}
+.controls .bar{border:1px solid var(--line);box-shadow:var(--float)}
+.node{border:1px solid var(--border);box-shadow:var(--float);border-radius:var(--r-lg);color:var(--text)}
+.node:hover{border-color:var(--text)}
+.node.active{border:1px solid var(--accent);box-shadow:0 0 0 1px var(--accent),var(--float);color:var(--text)}
+.port{width:9px;height:9px;border:1.5px solid var(--path);border-radius:50%}.in{top:-5px}.out{bottom:-5px}
+.active .port{background:var(--accent);border-color:var(--accent)}
+#paths path{stroke-width:1.6}#paths g.on path,#paths g:hover path{stroke-width:2.2}
+.scene{border:0;box-shadow:none;border-radius:var(--r-lg)}
+dialog{border:1px solid var(--line);box-shadow:0 24px 70px #00000033;border-radius:14px}
+.sheetCard{border:1px solid var(--line);box-shadow:none}
+#verdict{border:0;font-family:var(--mono);font-size:.95rem}
+#grid button,.libcard,.poses button,#pgrid button{border-width:1px}
+#grid button:hover,.libcard:hover,.poses button:hover{border-color:var(--text);background:var(--surface-2)}
+.jogbadge{border-width:1px;border-color:var(--border)}
+#hint:not(:empty),#toast:not(:empty){border:0}
+#grid button .pic,.node .pic,.libcard button .pic,.poses button .pic,.project .pic,.samples .pic,.origin .pic,#pgrid .pic{box-shadow:none;border-color:var(--lcd)}
+.tags small{font-size:.72rem;text-transform:uppercase;letter-spacing:.04em;padding:3px 7px}

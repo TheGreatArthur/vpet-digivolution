@@ -1,0 +1,13 @@
+/* B · Dot matrix: Nothing OS. Black and white, one red, dot-matrix titles echoing the V-Pet LCD. */
+:root{--bg:#f1f1f1;--surface:#fff;--surface-2:#f6f6f6;--hover:#f1f1f1;--text:#000;--muted:#6e6e6e;--line:#e7e7e7;--border:#d9d9d9;--ink:#000;--accent:#d71921;--accent-hover:#ef2b33;--accent-ink:#fff;--accent-text:#d71921;--tint:#fbe9ea;--blue:#000;--focus:#d71921;--lcd:#fff;--lcd-dot:#e6e6e6;--lcd-edge:#e6e6e6;--dots:#d3d3d3;--path:#b3b3b3;--toast:#000;--toast-text:#fff;--danger:#d71921;--danger-bg:#fbe9ea;--tag1:#f1f1f1;--tag1t:#222;--tag2:#f1f1f1;--tag2t:#222;--tag3:#f1f1f1;--tag3t:#222}
+:root[data-theme=dark]{--bg:#000;--surface:#0c0c0c;--surface-2:#151515;--hover:#1a1a1a;--text:#f5f5f5;--muted:#8f8f8f;--line:#1f1f1f;--border:#2b2b2b;--accent:#ff2d36;--accent-hover:#ff4a52;--accent-ink:#fff;--accent-text:#ff4a52;--tint:#2a0b0d;--blue:#f5f5f5;--focus:#ff2d36;--lcd:#e9e9e9;--lcd-dot:#d4d4d4;--lcd-edge:#e9e9e9;--dots:#222;--path:#3d3d3d;--toast:#f5f5f5;--toast-text:#000;--tag1:#1a1a1a;--tag1t:#ddd;--tag2:#1a1a1a;--tag2t:#ddd;--tag3:#1a1a1a;--tag3t:#ddd;--float:0 1px 2px #0008}
+h1,h2,.title strong,#count,#level,.sheetCard h3{font-family:Doto,var(--mono);font-weight:800;letter-spacing:.02em}
+h2{font-size:1.4rem}.title strong{font-size:1.5rem}#library h1{font-size:2.2rem}
+nav button,.tabs button,.tags small,.meta,summary,h3{font-family:var(--mono);text-transform:uppercase;letter-spacing:.06em;font-size:.78rem}
+nav button,.tabs button{font-size:.8rem}
+#grid button .pic,.node .pic,.libcard button .pic,.poses button .pic,.project .pic,.samples .pic,.origin .pic,#pgrid .pic{background:radial-gradient(var(--lcd-dot) .9px,transparent 1.1px) 0 0/4px 4px,var(--lcd)}
+#count,.tags small:first-child{background:none;color:var(--accent-text);padding:0 4px}
+.tags small{background:none;border:1px solid var(--border);color:var(--text)}
+.props button.range{background:none;border:1px solid var(--border);color:var(--text)}
+#verdict{background:var(--text);color:var(--surface);font-family:Doto,var(--mono);font-weight:800;font-size:1.2rem}
+#editor:before{background:radial-gradient(var(--dots) 1px,transparent 1.2px) 0 0/14px 14px}

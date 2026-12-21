@@ -1,0 +1,8 @@
+/* C · LCD 1997: the original Digital Monster screen. Two-tone olive monochrome, pixel titles. */
+@font-face{font-family:"Pixelify Sans";src:url(/fonts/pixelify-sans-latin.woff2) format("woff2");font-weight:400 700}
+:root{--bg:#d9ddc8;--surface:#e9ecdd;--surface-2:#dfe3cf;--hover:#d6dbc2;--text:#1f2716;--muted:#5d684f;--line:#c9cfb4;--border:#bcc3a5;--ink:#1f2716;--accent:#1f2716;--accent-hover:#334026;--accent-ink:#e9ecdd;--accent-text:#1f2716;--tint:#cfd6b6;--blue:#1f2716;--focus:#1f2716;--lcd:#bcc79f;--lcd-dot:#aeba8f;--lcd-edge:#bcc79f;--dots:#c3c9ae;--path:#8f997a;--toast:#1f2716;--toast-text:#e9ecdd;--danger:#7a1f12;--danger-bg:#e7d6c8;--tag1:#cfd6b6;--tag1t:#1f2716;--tag2:#cfd6b6;--tag2t:#1f2716;--tag3:#cfd6b6;--tag3t:#1f2716}
+:root[data-theme=dark]{--bg:#0e120c;--surface:#141a11;--surface-2:#1b2317;--hover:#202a1b;--text:#c9dca8;--muted:#82946a;--line:#232d1d;--border:#2f3b27;--ink:#000;--accent:#c9dca8;--accent-hover:#dbeebb;--accent-ink:#0e120c;--accent-text:#c9dca8;--tint:#25301e;--blue:#c9dca8;--focus:#c9dca8;--lcd:#a9b98a;--lcd-dot:#9cad7d;--lcd-edge:#a9b98a;--dots:#1f281a;--path:#3f4d34;--toast:#c9dca8;--toast-text:#0e120c;--tag1:#25301e;--tag1t:#c9dca8;--tag2:#25301e;--tag2t:#c9dca8;--tag3:#25301e;--tag3t:#c9dca8;--float:0 1px 2px #0008}
+h1,h2,.title strong,.node strong,#grid button>span:not(.pic),.libcard strong,#count,.sheetCard h3,#verdict{font-family:"Pixelify Sans",var(--font)}
+.node strong{font-size:.95rem}#grid button>span:not(.pic){font-size:.88rem}
+#verdict{background:var(--lcd);color:#1f2716}
+.scene{filter:saturate(.55)}

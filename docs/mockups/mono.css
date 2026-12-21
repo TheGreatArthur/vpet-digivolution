@@ -1,0 +1,6 @@
+/* A · Mono: Vercel Geist / Teenage Engineering. Black, white, greys. No accent. */
+:root{--bg:#fafafa;--surface:#fff;--surface-2:#f6f6f6;--hover:#f2f2f2;--text:#0a0a0a;--muted:#6b6b6b;--line:#ebebeb;--border:#dedede;--ink:#0a0a0a;--accent:#0a0a0a;--accent-hover:#2a2a2a;--accent-ink:#fff;--accent-text:#0a0a0a;--tint:#efefef;--blue:#0a0a0a;--focus:#0a0a0a;--lcd:#f1f1f1;--lcd-dot:#f1f1f1;--lcd-edge:#e6e6e6;--dots:#e2e2e2;--path:#bdbdbd;--toast:#0a0a0a;--toast-text:#fff;--danger:#c4161c;--danger-bg:#fdecec;--tag1:#f0f0f0;--tag1t:#333;--tag2:#f0f0f0;--tag2t:#333;--tag3:#f0f0f0;--tag3t:#333}
+:root[data-theme=dark]{--bg:#0a0a0a;--surface:#111;--surface-2:#191919;--hover:#1f1f1f;--text:#ededed;--muted:#9a9a9a;--line:#232323;--border:#2e2e2e;--ink:#000;--accent:#ededed;--accent-hover:#fff;--accent-ink:#0a0a0a;--accent-text:#ededed;--tint:#222;--blue:#ededed;--focus:#ededed;--lcd:#d6d6d6;--lcd-dot:#d6d6d6;--lcd-edge:#d6d6d6;--dots:#232323;--path:#4a4a4a;--toast:#ededed;--toast-text:#0a0a0a;--tag1:#222;--tag1t:#ccc;--tag2:#222;--tag2t:#ccc;--tag3:#222;--tag3t:#ccc;--float:0 1px 2px #0006}
+#count,.tags small:first-child{background:var(--tint);color:var(--text)}
+.props button.range{background:var(--tint);color:var(--text)}
+#verdict{background:var(--text);color:var(--surface)}
