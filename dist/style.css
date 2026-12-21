@@ -292,3 +292,21 @@ a{color:var(--blue);text-decoration:none}
 @media(max-width:365px){header .bar button:last-child{display:none}#family{left:8px;right:8px}.title{font-size:.93rem}.poses{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:500px){.cutin .portrait{width:96px;height:48px}.cutin h3{font-size:.8rem}.cutin{gap:6px;padding:6px}.cutin em{display:none}}
 @media(prefers-reduced-motion:reduce){.primary:active,.outline:active{transform:none}}
+
+/* Jogress */
+#paths g.jog path:not(.hit){stroke-dasharray:7 6}
+#paths path.jogline{stroke-dasharray:2 6;stroke-linecap:round}
+.jogbadge{position:absolute;transform:translate(-50%,-50%);width:36px;height:36px;padding:0;border-radius:50%;background:var(--surface);border:2px solid var(--ink);z-index:1;font-size:.62rem;font-weight:700;overflow:hidden}
+.jogbadge.on,.jogbadge:hover{border-color:var(--accent);background:var(--surface)}
+.jogbadge .pic{border:0!important;box-shadow:none!important;background:none!important}
+.pname{display:flex;flex-direction:column;min-width:0;font-size:.875rem}
+.pname strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pname small{margin-top:2px}
+#pgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;max-height:300px;overflow:auto;padding:2px}
+#pgrid button{flex-direction:column;gap:5px;padding:8px 3px;border:2px solid var(--line);background:var(--surface-2);border-radius:10px;font-size:.78rem;min-width:0}
+#pgrid button span:not(.pic){max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#pgrid button small{font-size:.68rem}
+#pgrid button.on,#pgrid button:hover{border-color:var(--accent)}
+dialog .search{margin:0}
+.controls .tidy span{font-size:.82rem}
+@media(max-width:700px){.controls .tidy span{display:none}#pgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
