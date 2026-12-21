@@ -2,7 +2,7 @@ const fs=require('fs'),vm=require('vm'),assert=require('assert')
 process.chdir(require("node:path").join(__dirname, "..", "dist"))
 let els={},db={}
 function element(s){return els[s]??={value:'',classList:{add(){},remove(){},toggle(){}},style:{},clientWidth:960,clientHeight:790,addEventListener(){},showModal(){},scrollTo(){},getBoundingClientRect(){return {width:960,height:790}},close(){}}}
-let ctx={fs,ResizeObserver:class{observe(){}},console,assert,crypto:require('crypto'),document:{querySelector:element,querySelectorAll:()=>[],body:element('body')},localStorage:{getItem:k=>db[k],setItem:(k,v)=>db[k]=v},innerWidth:1350,innerHeight:960,setInterval(){},setTimeout(){},clearTimeout(){},requestAnimationFrame:f=>f(),addEventListener(){},structuredClone}
+let ctx={fs,ResizeObserver:class{observe(){}},console,assert,crypto:require('crypto'),document:{documentElement:{dataset:{}},querySelector:element,querySelectorAll:()=>[],body:element('body')},localStorage:{getItem:k=>db[k],setItem:(k,v)=>db[k]=v},innerWidth:1350,innerHeight:960,setInterval(){},setTimeout(){},clearTimeout(){},requestAnimationFrame:f=>f(),addEventListener(){},structuredClone}
 ctx.window=ctx
 vm.createContext(ctx)
 for(let file of ['catalog','packs','model','app','io'])vm.runInContext(fs.readFileSync(file+'.js','utf8'),ctx,{filename:file})
