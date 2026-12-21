@@ -1,79 +1,89 @@
-/* DigiLine · V-Pet theme
-   Visual language taken from the Digimon V-Pet devices (DMC / Pendulum Color):
-   chunky plastic shells with hard shadows, a green-grey dot-matrix LCD,
-   orange A/B/C buttons and a pixel typeface. */
+/* DigiLine · LCD theme
+   Two-tone olive palette taken from the original 1997 Digital Monster LCD.
+   Flat shapes, hairline borders, Geist for text, Pixelify Sans for titles
+   and Digimon names. Sprites keep their colours on an LCD tile. */
 
+@font-face{font-family:Geist;src:url(fonts/geist-latin.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Geist Mono";src:url(fonts/geist-mono-latin.woff2) format("woff2");font-weight:100 900;font-display:swap}
 @font-face{font-family:"Pixelify Sans";src:url(fonts/pixelify-sans-latin.woff2) format("woff2");font-weight:400 700;font-display:swap}
 
 :root{
   color-scheme:light;
-  --font:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+  --font:Geist,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
   --pixel:"Pixelify Sans",var(--font);
-  --bg:#f6f1e7;            /* editor canvas, warm device plastic */
-  --surface:#fffdf8;       /* panels */
-  --surface-2:#f7f2e8;     /* inset fields, cards */
-  --hover:#fff1e2;
-  --text:#211a14;
-  --muted:#6f6558;
-  --line:#e6dccb;
-  --border:#d9ccb6;
-  --ink:#2a1d12;           /* hard outline + shadow colour */
-  --accent:#f47c20;        /* Digimon orange */
-  --accent-hover:#ff8f3a;
-  --accent-ink:#1d1206;
-  --accent-text:#c2540a;   /* orange readable on light surfaces */
-  --tint:#ffead6;
-  --blue:#1f6fd1;          /* Digimon logo blue */
-  --focus:#3d8bfd;
-  --lcd:#c8d3ae;           /* V-Pet LCD */
-  --lcd-dot:#b4c098;
-  --lcd-edge:#8f9a77;
-  --dots:#dccfb9;
-  --path:#b8a991;
-  --toast:#2a1d12;
-  --toast-text:#fff6ea;
-  --danger:#c2334f;
-  --danger-bg:#ffe9ec;
-  --tag1:#e2f3dd;--tag1t:#2c7a2a;
-  --tag2:#dfeeff;--tag2t:#1f63b8;
-  --tag3:#ffe3e6;--tag3t:#b52e4b;
   --shadow:0 2px 0 var(--ink);
-  --backdrop:#2a1d1255;
+  --backdrop:#1f271655;
   --pad:20px;
-  --chev:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236f6558' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  --chev:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235d684f' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  --mono:"Geist Mono",ui-monospace,monospace;
+  --r:8px;--r-lg:10px;
+  --float:0 1px 2px #1f27160f,0 4px 12px #1f27160a;
+  --bg:#d9ddc8;
+  --surface:#e9ecdd;
+  --surface-2:#dfe3cf;
+  --hover:#d6dbc2;
+  --text:#1f2716;
+  --muted:#5d684f;
+  --line:#c9cfb4;
+  --border:#bcc3a5;
+  --ink:#1f2716;
+  --accent:#1f2716;
+  --accent-hover:#334026;
+  --accent-ink:#e9ecdd;
+  --accent-text:#1f2716;
+  --tint:#cfd6b6;
+  --blue:#1f2716;
+  --focus:#1f2716;
+  --lcd:#bcc79f;
+  --lcd-dot:#aeba8f;
+  --lcd-edge:#bcc79f;
+  --dots:#c3c9ae;
+  --path:#8f997a;
+  --toast:#1f2716;
+  --toast-text:#e9ecdd;
+  --danger:#7a1f12;
+  --danger-bg:#e7d6c8;
+  --tag1:#cfd6b6;
+  --tag1t:#1f2716;
+  --tag2:#cfd6b6;
+  --tag2t:#1f2716;
+  --tag3:#cfd6b6;
+  --tag3t:#1f2716
 }
 :root[data-theme=dark]{
   color-scheme:dark;
-  --bg:#12131a;
-  --surface:#1a1c25;
-  --surface-2:#222532;
-  --hover:#2a2418;
-  --text:#eef0f6;
-  --muted:#a2a7b8;
-  --line:#2b2f3d;
-  --border:#3a3f50;
-  --ink:#05060a;
-  --accent:#ff8a2b;
-  --accent-hover:#ffa152;
-  --accent-ink:#1d1206;
-  --accent-text:#ffa45c;
-  --tint:#3a2615;
-  --blue:#6aa8ff;
-  --focus:#6aa8ff;
-  --lcd:#a7b58c;
-  --lcd-dot:#97a57c;
-  --lcd-edge:#05060a;
-  --dots:#2a2e3c;
-  --path:#596079;
-  --toast:#f3ede2;
-  --toast-text:#1a1c25;
-  --danger:#ff7088;
-  --danger-bg:#3a1a22;
-  --tag1:#1f3320;--tag1t:#8fdc8a;
-  --tag2:#182a42;--tag2t:#8ec0ff;
-  --tag3:#3d1c24;--tag3t:#ff9db0;
   --backdrop:#000a;
-  --chev:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23a2a7b8' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  --chev:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2382946a' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  --bg:#0e120c;
+  --surface:#141a11;
+  --surface-2:#1b2317;
+  --hover:#202a1b;
+  --text:#c9dca8;
+  --muted:#82946a;
+  --line:#232d1d;
+  --border:#2f3b27;
+  --ink:#000;
+  --accent:#c9dca8;
+  --accent-hover:#dbeebb;
+  --accent-ink:#0e120c;
+  --accent-text:#c9dca8;
+  --tint:#25301e;
+  --blue:#c9dca8;
+  --focus:#c9dca8;
+  --lcd:#a9b98a;
+  --lcd-dot:#9cad7d;
+  --lcd-edge:#a9b98a;
+  --dots:#1f281a;
+  --path:#3f4d34;
+  --toast:#c9dca8;
+  --toast-text:#0e120c;
+  --tag1:#25301e;
+  --tag1t:#c9dca8;
+  --tag2:#25301e;
+  --tag2t:#c9dca8;
+  --tag3:#25301e;
+  --tag3t:#c9dca8;
+  --float:0 1px 2px #0008
 }
 
 *{box-sizing:border-box}
@@ -90,7 +100,7 @@ svg{flex-shrink:0}
 button:focus-visible,select:focus,input:focus,textarea:focus,a:focus-visible{outline:2px solid var(--focus);outline-offset:1px}
 
 /* Pixel typography: brand, titles, Digimon names */
-.brand,h1,h2,nav button,.tabs button,.node strong,#grid button>span:not(.pic),.libcard strong,.title strong,.tags small,#count,#verdict,.sheetCard h3{font-family:var(--pixel)}
+h1,h2,nav button,.tabs button,.node strong,#grid button>span:not(.pic),.libcard strong,.title strong,.tags small,#count,#verdict,.sheetCard h3{font-family:var(--pixel)}
 h1,h2{font-weight:600;letter-spacing:0}
 
 /* Buttons: V-Pet style hard-shadow keys */
@@ -110,9 +120,7 @@ em{flex:1}
 
 /* Header */
 header{height:70px;border-bottom:2px solid var(--ink);padding:0 24px;gap:24px;background:var(--surface)}
-.brand{font-size:1.6rem;font-weight:700;letter-spacing:.5px;margin-right:28px;gap:10px}
-.brand img{image-rendering:pixelated;width:38px;height:38px;padding:3px;background:var(--lcd);border:2px solid var(--ink);border-radius:8px;box-shadow:var(--shadow)}
-.brand b{color:var(--accent-text);font-weight:inherit}
+
 .bar{gap:4px;color:var(--muted)}
 .bar button{height:34px;min-width:34px}
 nav{height:100%;gap:24px}
@@ -310,3 +318,43 @@ a{color:var(--blue);text-decoration:none}
 dialog .search{margin:0}
 .controls .tidy span{font-size:.82rem}
 @media(max-width:700px){.controls .tidy span{display:none}#pgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* Flat shapes */
+header{border-bottom:1px solid var(--line)}
+#left{border-right:1px solid var(--line)}#right{border-left:1px solid var(--line)}
+.tabs{border-block:1px solid var(--line)}footer{border-top:1px solid var(--line)}
+nav button,.tabs button{border-bottom-width:2px;color:var(--muted)}
+nav button.active,.tabs button.active{border-color:var(--text);color:var(--text)}
+nav button,.tabs button,.tags small{font-family:var(--font)}
+h1,h2,.title strong{font-weight:600;letter-spacing:-.02em}
+#count,#level,.meta,.libcard small,#grid button small,.tags small,.range,.stat input{font-family:var(--mono);font-variant-numeric:tabular-nums}
+button,a{border-radius:var(--r)}
+button.primary{border:1px solid var(--accent);box-shadow:none;border-radius:var(--r);font-weight:600;color:var(--accent-ink)}
+.primary:active,.outline:active{transform:none}
+.outline{border-width:1px;box-shadow:none}
+.dashed{border:1px dashed var(--border);color:var(--text)}
+.controls .bar{border:1px solid var(--line);box-shadow:var(--float)}
+.node{border:1px solid var(--border);box-shadow:var(--float);border-radius:var(--r-lg);color:var(--text)}
+.node:hover{border-color:var(--text)}
+.node.active{border:1px solid var(--accent);box-shadow:0 0 0 1px var(--accent),var(--float);color:var(--text)}
+.port{width:9px;height:9px;border:1.5px solid var(--path);border-radius:50%}.in{top:-5px}.out{bottom:-5px}
+.active .port{background:var(--accent);border-color:var(--accent)}
+#paths path{stroke-width:1.6}#paths g.on path,#paths g:hover path{stroke-width:2.2}
+.scene{border:0;box-shadow:none;border-radius:var(--r-lg)}
+dialog{border:1px solid var(--line);box-shadow:0 24px 70px #00000033;border-radius:14px}
+.sheetCard{border:1px solid var(--line);box-shadow:none}
+#verdict{border:0;font-family:var(--mono);font-size:.95rem}
+#grid button,.libcard,.poses button,#pgrid button{border-width:1px}
+#grid button:hover,.libcard:hover,.poses button:hover{border-color:var(--text);background:var(--surface-2)}
+.jogbadge{border-width:1px;border-color:var(--border)}
+#hint:not(:empty),#toast:not(:empty){border:0}
+#grid button .pic,.node .pic,.libcard button .pic,.poses button .pic,.project .pic,.samples .pic,.origin .pic,#pgrid .pic{box-shadow:none;border-color:var(--lcd)}
+.tags small{font-size:.72rem;text-transform:uppercase;letter-spacing:.04em;padding:3px 7px}
+
+/* LCD type and details */
+h1,h2,.title strong,.node strong,#grid button>span:not(.pic),.libcard strong,#count,.sheetCard h3,#verdict{font-family:"Pixelify Sans",var(--font)}
+.node strong{font-size:.95rem;font-weight:600}.node.long strong{font-size:.82rem}#grid button>span:not(.pic){font-size:.88rem}
+#verdict{background:var(--lcd);color:#1f2716}
+/* tint only the background of the preview scene, never the sprite */
+.scene{background:linear-gradient(#bcc79f8c,#bcc79f8c),url(field.png) center/cover no-repeat,#a5e0ff}
+:root[data-theme=dark] .scene{background:linear-gradient(#141a1199,#141a1199),linear-gradient(#a9b98a73,#a9b98a73),url(field.png) center/cover no-repeat,#a5e0ff}

@@ -19,6 +19,17 @@ preview(vmSprite);assert(dialog.innerHTML.includes('href="wargrowlmon.html"'));a
 addNode(asset('growlmon'));let start=selected;setTool('link');addNode(vmSprite);assert(family.edges.some(e=>e.from===start&&e.to===selected));assert(dialog.innerHTML.includes('Atomic Blaster'))
 assert.equal(nid(selected).sid,'wargrowlmon')
 assert(JSON.parse(localStorage.getItem('digiline:2')).projects[0].nodes.some(n=>n.sid==='wargrowlmon'))
+// Jogress: template partners resolve to catalogue sprites, and the tester checks them
+activate(1);let dmc=family,jog=dmc.edges.find(e=>e.type===1)
+assert.equal(asset(jog.partnerId).name,'Cres Garurumon')
+assert(jogressOk(jog,jog.partnerId)&&!jogressOk(jog,'')&&!jogressOk(jog,'d2'))
+let attrEdge={...jog,partnerId:'',partnerAttr:2},from=dmc.nodes.find(n=>n.id===jog.from)
+assert(jogressOk(attrEdge,assets().find(s=>s.src&&s.attr===2&&s.stage===from.stage).id))
+// Tidy tree: one row per stage, no overlap inside a row
+let messy=structuredClone(dmc);messy.nodes.forEach((n,i)=>{n.x=i*37%500;n.y=i*91%700});layout(messy)
+let rowY=new Map();for(let n of messy.nodes){if(rowY.has(n.stage))assert.equal(rowY.get(n.stage),n.y);rowY.set(n.stage,n.y)}
+assert.deepEqual([...rowY.keys()].sort((a,b)=>a-b).map(k=>rowY.get(k)),[...rowY.values()].sort((a,b)=>a-b))
+for(let n of messy.nodes)for(let m of messy.nodes)if(n!==m&&n.y===m.y)assert(Math.abs(n.x-m.x)>=170)
 console.log('PASS',assets().length,assets().filter(s=>s.pack===19).map(s=>s.name))
 `,ctx)
 
